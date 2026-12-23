@@ -43,34 +43,35 @@ struct MacroKey {
   uint8_t modifier2;  // 0 if unused (e.g. KEY_LEFT_ALT)
   uint8_t key;        // ASCII key or KEY_* constant
   bool isMedia;       // true for consumer/media key codes
-  uint16_t mediaCode; // e.g. KEY_MEDIA_MUTE (from ConsumerKey / HID)
+  uint16_t mediaCode; // e.g. 0x00E2 for Mute
+  const char* text;   // optional string to type + Enter (for TradingView timeframes)
 };
 
-// Matches pcb/manufacturing/hackpad_trading.net:
+// TradingView-ready keymap (matches pcb/manufacturing/hackpad_trading.net):
 // ROW0: (COL0=ENC_SW/D12, COL1=SW1/D1,  COL2=SW6/D2)
 // ROW1: (COL0=SW2/D3,    COL1=SW5/D4,  COL2=SW3/D5)
 // ROW2: (COL0=SW11/D6,   COL1=SW10/D7, COL2=SW7/D8)
 // ROW3: (COL0=SW4/D9,    COL1=SW8/D10, COL2=SW9/D11)
 static const MacroKey KEYMAP[NUM_ROWS][NUM_COLS] = {
   {
-    { "Mute",       0,             0, 0,             true,  0x00E2 }, // ENC_SW (D12)
-    { "Copy",       KEY_LEFT_CTRL, 0, 'c',           false, 0      }, // SW1 (D1)
-    { "Paste",      KEY_LEFT_CTRL, 0, 'v',           false, 0      }, // SW6 (D2)
+    { "Reset View", KEY_LEFT_ALT,   0, 'r', 0, 0, nullptr }, // ENC_SW (D12): Alt+R
+    { "Buy",        KEY_LEFT_SHIFT, 0, 'b', 0, 0, nullptr }, // SW1 (D1): Shift+B
+    { "Sell",       KEY_LEFT_SHIFT, 0, 's', 0, 0, nullptr }, // SW6 (D2): Shift+S
   },
   {
-    { "Undo",       KEY_LEFT_CTRL, 0, 'z',           false, 0      }, // SW2 (D3)
-    { "Redo",       KEY_LEFT_CTRL, 0, 'y',           false, 0      }, // SW5 (D4)
-    { "Save",       KEY_LEFT_CTRL, 0, 's',           false, 0      }, // SW3 (D5)
+    { "Trendline",  KEY_LEFT_ALT,   0, 't', 0, 0, nullptr }, // SW2 (D3): Alt+T
+    { "H-Line",     KEY_LEFT_ALT,   0, 'h', 0, 0, nullptr }, // SW5 (D4): Alt+H
+    { "V-Line",     KEY_LEFT_ALT,   0, 'v', 0, 0, nullptr }, // SW3 (D5): Alt+V
   },
   {
-    { "Prev Track", 0,             0, 0,             true,  0x00B6 }, // SW11 (D6)
-    { "Play/Pause", 0,             0, 0,             true,  0x00CD }, // SW10 (D7)
-    { "Next Track", 0,             0, 0,             true,  0x00B5 }, // SW7 (D8)
+    { "1m Chart",   0,              0, 0,   0, 0, "1"     }, // SW11 (D6): type "1" + Enter
+    { "5m Chart",   0,              0, 0,   0, 0, "5"     }, // SW10 (D7): type "5" + Enter
+    { "15m Chart",  0,              0, 0,   0, 0, "15"    }, // SW7 (D8): type "15" + Enter
   },
   {
-    { "Desktop",    KEY_LEFT_GUI,  0, 'd',           false, 0      }, // SW4 (D9)
-    { "Alt+Tab",    KEY_LEFT_ALT,  0, KEY_TAB,       false, 0      }, // SW8 (D10)
-    { "Enter",      0,             0, KEY_RETURN,    false, 0      }, // SW9 (D11)
+    { "Undo",       KEY_LEFT_CTRL,  0, 'z', 0, 0, nullptr }, // SW4 (D9): Ctrl+Z
+    { "Alert",      KEY_LEFT_ALT,   0, 'a', 0, 0, nullptr }, // SW8 (D10): Alt+A
+    { "Save Chart", KEY_LEFT_CTRL,  0, 's', 0, 0, nullptr }, // SW9 (D11): Ctrl+S
   }
 };
 
@@ -121,17 +122,12 @@ void sendConsumer(uint16_t code) {
 #endif
 }
 
-void triggerMacro(const MacroKey& mk) {
-  totalKeypresses++;
-  if (mk.isMedia) {
-    sendConsumer(mk.mediaCode);
-    return;
-  }
+void sendCombo(uint8_t mod1, uint8_t mod2, uint8_t key) {
 #if ENABLE_USB_HID
   if (currentMode == MODE_USB) {
-    if (mk.modifier1) Keyboard.press(mk.modifier1);
-    if (mk.modifier2) Keyboard.press(mk.modifier2);
-    Keyboard.press(mk.key);
+    if (mod1) Keyboard.press(mod1);
+    if (mod2) Keyboard.press(mod2);
+    Keyboard.press(key);
     delay(5);
     Keyboard.releaseAll();
     return;
@@ -139,13 +135,38 @@ void triggerMacro(const MacroKey& mk) {
 #endif
 #if ENABLE_BLE
   if (currentMode == MODE_BLE) {
-    if (mk.modifier1) KeyboardBLE.press(mk.modifier1);
-    if (mk.modifier2) KeyboardBLE.press(mk.modifier2);
-    KeyboardBLE.press(mk.key);
+    if (mod1) KeyboardBLE.press(mod1);
+    if (mod2) KeyboardBLE.press(mod2);
+    KeyboardBLE.press(key);
     delay(5);
     KeyboardBLE.releaseAll();
   }
 #endif
+}
+
+void triggerMacro(const MacroKey& mk) {
+  totalKeypresses++;
+  if (mk.isMedia) {
+    sendConsumer(mk.mediaCode);
+    return;
+  }
+  if (mk.text != nullptr) {
+#if ENABLE_USB_HID
+    if (currentMode == MODE_USB) {
+      Keyboard.print(mk.text);
+      Keyboard.write(KEY_RETURN);
+      return;
+    }
+#endif
+#if ENABLE_BLE
+    if (currentMode == MODE_BLE) {
+      KeyboardBLE.print(mk.text);
+      KeyboardBLE.write(KEY_RETURN);
+    }
+#endif
+    return;
+  }
+  sendCombo(mk.modifier1, mk.modifier2, mk.key);
 }
 
 // ==================== MATRIX SCAN (ROW2COL) ====================
@@ -186,10 +207,10 @@ void handleEncoder() {
   acc += d;
   if (acc >= 2) {
     acc = 0;
-    sendConsumer(CONSUMER_VOL_UP);
+    sendCombo(KEY_LEFT_CTRL, 0, '='); // Chart Zoom In (TradingView)
   } else if (acc <= -2) {
     acc = 0;
-    sendConsumer(CONSUMER_VOL_DOWN);
+    sendCombo(KEY_LEFT_CTRL, 0, '-'); // Chart Zoom Out (TradingView)
   }
 }
 
@@ -221,8 +242,8 @@ void handleRoot() {
     }
   }
   html += "</div><div class='row'>"
-          "<button onclick=\"fetch('/vol?d=-1')\">Vol -</button>"
-          "<button onclick=\"fetch('/vol?d=1')\">Vol +</button>"
+          "<button onclick=\"fetch('/vol?d=-1')\">Zoom -</button>"
+          "<button onclick=\"fetch('/vol?d=1')\">Zoom +</button>"
           "</div></body></html>";
   server.send(200, "text/html", html);
 }
@@ -244,7 +265,7 @@ void setupWiFi() {
   });
   server.on("/vol", []() {
     int d = server.arg("d").toInt();
-    sendConsumer(d >= 0 ? CONSUMER_VOL_UP : CONSUMER_VOL_DOWN);
+    sendCombo(KEY_LEFT_CTRL, 0, d >= 0 ? '=' : '-');
     server.send(200, "text/plain", "OK");
   });
   server.on("/mode", []() {
