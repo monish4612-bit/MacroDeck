@@ -1,11 +1,12 @@
-Item,Specification,Qty,Unit Price (INR),Total (INR),Approx USD,Vendor,Notes,Link
-Raspberry Pi Pico W,RP2040 with soldered headers + USB cable,1,969,969,11.54,Amazon.in,Matches A1 Pico footprint,https://www.amazon.in/dp/B0DNYZV4JP
-Red Linear MX Switches,45g linear dustproof hot-swap compatible (pack of 20),1,299,299,3.56,Amazon.in,11 needed + 9 spares,https://www.amazon.in/dp/B0FPR2ML31
-CentIoT Metal EC11 Rotary Encoder,5-pin 20mm D-shaft with push switch (pack of 2),1,249,249,2.96,Amazon.in,1 needed + 1 spare,https://www.amazon.in/dp/B0888RVZSN
-1N4148 Switching Diodes,DO-35 through-hole P7.62mm (pack of 20),1,69,69,0.82,Amazon.in (Vasp Electronics),12 needed + 8 spares,https://www.amazon.in/dp/B07C1N5QP8
-Blank DSA 1u Keycaps,Off White MX-compatible set of 5 (3 sets = 15 caps),3,100,300,3.57,Meckeys,11 needed + 4 spares,https://meckeys.com/shop/accessories/keyboard-accessories/keycaps/blank/blank-dsa-keycaps-1u/?attribute_pa_keycap-theme=off-white
-Custom 2-Layer PCB,100x100mm Green solder mask (GERBER.zip),5,375.40,1877,22.35,LionCircuits,Before GST/shipping,https://www.lioncircuits.com/quote
-3D Print - Top Case,top_case.step PLA+ Black 0.2mm 20% infill (25g),1,180,180,2.14,Blaster 3D,1 hr 28 min print,https://blaster3d.in/#quote
-3D Print - Bottom Case,bottom_case.step PLA+ Black 0.2mm 20% infill (36g),1,157,157,1.87,Blaster 3D,1 hr 11 min print,https://blaster3d.in/#quote
-3D Print - EC11 Knob,ec11_knob.step PLA+ Black 0.2mm 20% infill (3g),1,50,50,0.60,Blaster 3D,Fits 6mm D-shaft,https://blaster3d.in/#quote
-Shipping,Amazon diode delivery (₹69) + Meckeys shipping (₹100),1,169,169,2.01,Amazon.in / Meckeys,Excludes any PCB/3D print shipping,https://www.amazon.in/dp/B07C1N5QP8
+Part,Type,Quantity,Unit price (INR),Line total (INR),Link,Vendor,Funding,Notes,Specification,Approx USD
+Raspberry Pi Pico W,Part,1,969.00,969.00,https://www.amazon.in/gp/product/B0DNYZV4JP/ref=ox_sc_act_title_1?smid=AJ6SIZC8YQDZX&psc=1,Amazon.in,Grant,Matches A1 Pico footprint,RP2040 with soldered headers + USB cable,11.54
+Red Linear MX Switches,Part,1,299.00,299.00,https://www.amazon.in/gp/product/B0FPR2ML31/ref=ox_sc_act_title_4?smid=A16FKXBMFHBYH0&psc=1,Amazon.in,Grant,11 needed + 9 spares,45g linear dustproof hot-swap compatible (pack of 20),3.56
+CentIoT Metal EC11 Rotary Encoder,Part,1,249.00,249.00,https://www.amazon.in/gp/product/B0888RVZSN/ref=ox_sc_act_title_3?smid=A34QREQHZ8C5B0&psc=1,Amazon.in,Grant,1 needed + 1 spare,5-pin 20mm D-shaft with push switch (pack of 2),2.96
+1N4148 Switching Diodes,Part,1,138.00,138.00,https://www.amazon.in/gp/product/B07C1N5QP8/ref=ox_sc_act_title_2?smid=A2ICIPKXG119I2&psc=1,Amazon.in (Vasp Electronics),Grant,12 needed + 8 spares,DO-35 through-hole P7.62mm (pack of 20 + ₹69 delivery),1.64
+Blank DSA 1u Keycaps,Part,1,400.00,400.00,https://meckeys.com/shop/accessories/keyboard-accessories/keycaps/blank/blank-dsa-keycaps-1u/?attribute_pa_keycap-theme=off-white,Keycap store,Grant,11 needed + 4 spares,Off White MX-compatible set of 5 (3 sets = 15 caps + ₹100 shipping),4.76
+Custom 2-Layer PCB,PCB,5,375.40,1877.00,,LionCircuits,Grant,Before GST/shipping,100x100mm Green solder mask (GERBER.zip),22.35
+3D Print - Top Case,3D printed,1,180.00,180.00,,3D print service,Grant,1 hr 28 min print,top_case.step PLA+ Black 0.2mm 20% infill (25g),2.14
+3D Print - Bottom Case,3D printed,1,157.00,157.00,,3D print service,Grant,1 hr 11 min print,bottom_case.step PLA+ Black 0.2mm 20% infill (36g),1.87
+3D Print - EC11 Knob,3D printed,1,50.00,50.00,,3D print service,Grant,Fits 6mm D-shaft,ec11_knob.step PLA+ Black 0.2mm 20% infill (3g),0.60
+Corner Screws (Optional),Local store,4,0.00,0.00,,Local hardware,Grant,Est. ₹20-₹50 locally,M2 / self-tapping for 4x corner holes,0.00
+Total,,,,4319.00,,,,,,
