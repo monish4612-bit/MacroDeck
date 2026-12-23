@@ -1,0 +1,11 @@
+Item,Specification,Qty,Unit Price (INR),Total (INR),Approx USD,Vendor,Notes,Link
+Raspberry Pi Pico W,RP2040 with soldered headers + USB cable,1,969,969,11.54,Amazon.in,Matches A1 Pico footprint,
+Red Linear MX Switches,45g linear dustproof hot-swap compatible (pack of 20),1,299,299,3.56,Amazon.in,11 needed + 9 spares,
+CentIoT Metal EC11 Rotary Encoder,5-pin 20mm D-shaft with push switch (pack of 2),1,249,249,2.96,Amazon.in,1 needed + 1 spare,
+1N4148 Switching Diodes,DO-35 through-hole P7.62mm (pack of 20 + ₹69 delivery),1,138,138,1.64,Amazon.in (Vasp Electronics),12 needed + 8 spares,
+Blank DSA 1u Keycaps,Off White MX-compatible set of 5 (3 sets = 15 caps + ₹100 shipping),1,400,400,4.76,Keycap store,11 needed + 4 spares,
+Custom 2-Layer PCB,100x100mm Green solder mask (GERBER.zip),5,375.40,1877,22.35,LionCircuits,Before GST/shipping,
+3D Print - Top Case,top_case.step PLA+ Black 0.2mm 20% infill (25g),1,180,180,2.14,3D print service,1 hr 28 min print,
+3D Print - Bottom Case,bottom_case.step PLA+ Black 0.2mm 20% infill (36g),1,157,157,1.87,3D print service,1 hr 11 min print,
+3D Print - EC11 Knob,ec11_knob.step PLA+ Black 0.2mm 20% infill (3g),1,50,50,0.60,3D print service,Fits 6mm D-shaft,
+Corner Screws (Optional),M2 / self-tapping for 4x corner holes,4,0,0,0.00,Local hardware,Est. ₹20-₹50 locally,
