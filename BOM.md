@@ -18,7 +18,7 @@ All prices are in INR (approximate USD equivalent at ~₹84 = \$1).
 
 | Item | Specification / File | Qty | Vendor | Price | Link |
 | :--- | :--- | :---: | :--- | ---: | :--- |
-| Custom PCB | 100 × 100 mm, 2-layer, Green solder mask (`GERBER.zip`) | 5 | LionCircuits | ₹1,877 | [LionCircuits](https://www.lioncircuits.com/quote) |
+| Custom PCB | 100 × 100 mm, 2-layer, Green solder mask (`pcb/manufacturing/GERBER.zip`) | 5 | LionCircuits | ₹1,877 | [LionCircuits](https://www.lioncircuits.com/quote) |
 | Top Case | `3d_enclosure/parts/top_case.step` (PLA+ Black, 0.2 mm, 20% infill, 25 g) | 1 | Blaster 3D | ₹180 | [Blaster 3D](https://blaster3d.in/#quote) |
 | Bottom Case | `3d_enclosure/parts/bottom_case.step` (PLA+ Black, 0.2 mm, 20% infill, 36 g) | 1 | Blaster 3D | ₹157 | [Blaster 3D](https://blaster3d.in/#quote) |
 | Rotary Knob | `3d_enclosure/parts/ec11_knob.step` (PLA+ Black, 0.2 mm, 20% infill, 3 g) | 1 | Blaster 3D | ₹50 | [Blaster 3D](https://blaster3d.in/#quote) |
